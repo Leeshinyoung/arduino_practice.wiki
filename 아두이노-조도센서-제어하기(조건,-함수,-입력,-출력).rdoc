@@ -1,0 +1,34 @@
+//조도센서 제어하기
+
+int cds = A0;  //아날로그 A0 자리
+
+void setup() {
+  pinMode(9, OUTPUT); //red
+  pinMode(10, OUTPUT); //green
+  pinMode(11, OUTPUT); //blue
+  Serial.begin(9600); // 시리얼 모니터 사용
+}
+
+void loop() {
+  int value = analogRead(cds);
+  Serial.print("Light = ");
+  Serial.println(value);
+  // 조도센서 값에 따른 LED 제어(조건문)
+  if(value > 350)
+  {
+    color(120, 120, 120, 0);
+  }
+  else if(value <= 350)
+  {
+    color(0, 0, 0, 0);
+  }
+}
+
+// 삼색 LED 함수 정의
+void color(int r, int g, int b, int t)  
+{
+  analogWrite(9, r);
+  analogWrite(10, g);
+  analogWrite(11, b);
+  delay(t);
+}
