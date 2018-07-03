@@ -1,0 +1,41 @@
+void setup() {
+  pinMode(9, OUTPUT); //red
+  pinMode(10, OUTPUT); //green
+  pinMode(11, OUTPUT); //blue
+  Serial.begin(9600); // 시리얼 모니터 사용
+}
+
+void color(int r, int g, int b, int t)  // 삼색 LED 함수 정의
+{
+  analogWrite(9, r);
+  analogWrite(10, g);
+  analogWrite(11, b);
+  delay(t);
+}
+
+void loop() {
+  if(Serial.available())  //시리얼 모니터 사용
+  {
+    int mode = Serial.parseInt();
+    Serial.println(mode); //시리얼 모니터에 출력
+    if(mode == 1) color(120, 0, 120, 0); // 1을 입력하면 핑크 1초
+    if(mode == 2) color(0, 120, 120, 0); // 2를 입력하면 하늘색 1초 
+    if(mode == 3) color(120, 120, 0, 0); // 3을 입력하면 초록색 1초
+  }
+    
+
+/*  
+  digitalWrite(9, 0);
+  digitalWrite(10, 150);
+  digitalWrite(11, 150);
+  delay(1000);
+  digitalWrite(9, 79);
+  digitalWrite(10, 142);
+  digitalWrite(11, 0);
+  delay(1000);
+  digitalWrite(9, 140);
+  digitalWrite(10, 0);
+  digitalWrite(11, 117);
+  delay(1000);
+  */
+}
