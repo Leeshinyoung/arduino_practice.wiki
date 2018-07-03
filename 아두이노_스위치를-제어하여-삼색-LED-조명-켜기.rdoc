@@ -1,0 +1,31 @@
+// 스위치를 제어하여 삼색 LED 조명 켜기
+
+int button = 5;  // 스위치(버튼) 연결포트 변수 지정
+
+void setup() {
+  pinMode(9, OUTPUT); //red 색상 연결된 상태
+  pinMode(10, OUTPUT); //green 색상 연결된 상태
+  pinMode(11, OUTPUT); //blue 색상 연결된 상태
+  pinMode(button, INPUT); // 스위치 연결 포트
+}
+
+void loop() {
+  int value = digitalRead(5);
+  Serial.println(value);
+  if(value == 0) // 버튼을 누르면 '0', 누르지 않으면 '1' 
+  {
+    color(120, 120, 120, 0);
+  }
+  else{
+    color(0, 0, 0, 0);
+  }
+}
+
+// 삼색 LED 함수 정의
+void color(int r, int g, int b, int t)  
+{
+  analogWrite(9, r);
+  analogWrite(10, g);
+  analogWrite(11, b);
+  delay(t);
+}
