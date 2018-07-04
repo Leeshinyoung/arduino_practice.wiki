@@ -1,0 +1,42 @@
+#include <Servo.h>
+
+Servo myservo; // 서보 모터의 이름 지정하기
+
+void setup() {
+  myservo.attach(6); // 6번핀에 서보모터를 연결함
+  Serial.begin(9600);
+}
+
+// for문을 사용하여 바이킹 움직임 구현하기
+void loop() {
+ int i, angle = 90;
+
+ // 점점 각도를 크게 변화시키기
+ for(i = 10; i <= 90; i = i+10)
+ {
+  myservo.write(angle +i ); //90+10 = 100 도
+  delay(250);
+  myservo.write(angle - i); //90-10 = 80 도
+  delay(250);
+ }
+
+ // 점점 각도를 좁게 변화시키기
+ for(i = 90; i > 10; i = i-10)
+ {
+  myservo.write(angle +i ); 
+  delay(250);
+  myservo.write(angle - i);
+  delay(250);
+ }
+}
+
+
+
+/*
+ * for 반복문 예시
+ int i;
+ for(i = 0; i <=10; i = i+1)
+ {
+ Serial.println(i);
+ }
+ */
