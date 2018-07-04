@@ -1,0 +1,21 @@
+/*
+ 메뉴 > 스케치 > 라이브러리 포함하기 > servo 클릭
+ 빨간색 라인은 + 5V, 갈색은 - GND, 노란색은 6번 포트 연결
+*/ 
+
+#include <Servo.h>
+
+Servo myservo; // 서보 모터의 이름 지정하기
+
+void setup() {
+  myservo.attach(6); // 6번핀에 서보모터를 연결함
+  Serial.begin(9600); //시리얼 통신 사용
+}
+
+//서보모터 움직이기
+void loop() {
+  myservo.write(0); //0도로 움직임
+  delay(500);
+  myservo.write(180); //180도로 움직임
+  delay(500);
+}
