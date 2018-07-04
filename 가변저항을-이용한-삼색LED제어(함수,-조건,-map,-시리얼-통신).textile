@@ -1,0 +1,41 @@
+//가변저항(Potentionmeter)
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(9, OUTPUT);
+  pinMode(10, OUTPUT);
+  pinMode(11, OUTPUT);
+}
+
+void loop() {
+  int pot = analogRead(A1); // 가변저항값 변수
+
+//저항값 출력하기
+  Serial.print("pot = "); 
+  Serial.println(pot);
+
+// map 함수를 사용하여 등간격 맞추기, 숫자지정을 하지 않아도 됨.
+  pot = map(pot, 0, 1023, 1, 5);
+  if(pot>= 1 && pot <=4 ) color(0, 0, 0, 0); // LED 꺼짐
+  else if(pot == 2) color(120, 0, 0, 0); //  빨간색 켜짐
+  else if(pot == 3) color(0, 120, 0, 0); // 초록색 켜짐
+  else if(pot == 4) color(0, 0, 120, 0); // 파란색 켜짐
+  else color(120, 120, 120, 0); // 전체 켜짐
+  
+
+/* map함수를 이용하지 않고 숫자로 지정하기
+  if(pot < 200) color(0, 0, 0, 0); // LED 꺼짐
+  else if(pot < 500) color(120, 0, 0, 0); //  빨간색 켜짐
+  else if(pot < 700) color(0, 120, 0, 0); // 초록색 켜짐
+  else if(pot < 1000) color(0, 0, 120, 0); // 파란색 켜짐
+  else color(120, 120, 120, 0); // 전체 켜짐
+  */
+}
+// color 함수 지정
+void color(int r, int g, int b, int t)
+{
+  analogWrite(9, r);
+  analogWrite(10, g);
+  analogWrite(11, b);
+  delay(t);  
+}
