@@ -1,0 +1,22 @@
+// 트랜지스터 DC 모터 제어하기
+
+int motorPin = 9;                     // 모터를 연결할 핀을 3번으로 설정한다.
+int speed;                            // 속도를 저장하는 변수를 선언한다.
+
+void setup() {
+  Serial.begin(9600);                   //시리얼 초기화
+  pinMode(motorPin, OUTPUT);            // 3번 핀을 출력모드로 설정한다.
+  while(!Serial);                       // 시리얼 창의 띄워야 다음이 동작됨.
+  Serial.println("Speed 0 to 255");     // 시리얼로 "Speed 0 to 255"를 출력한다.
+}
+
+void loop() {
+  if(Serial.available()){               // 시리얼이 이용가능해지면
+    speed = Serial.parseInt();          // 리얼 속도를 변수 speed로 읽어온다.
+    if(speed >= 0 && speed <= 255) {    // 속도가 0이상, 255이하인지 확인한다.
+      analogWrite(motorPin, speed);     // 입력된 속도로 모터를 회전시킨다.
+      Serial.print("Speed = ");         // 시리얼로 "Speed = "를 출력한다.
+      Serial.println(speed);            // 시리얼로 속도를 출력한다.  
+    }
+  }
+}
